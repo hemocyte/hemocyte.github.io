@@ -5,8 +5,8 @@
 `docs/site/`. This repository has the look, and puts them together.
 
 The site shows the pages of the newest release of each project, and those on `main` as long as no release has
-any. It's built again once a day and after each change here. If something is wrong with a page, the build fails
-and the site stays as it was.
+any. It's built again after each release of a project and each change here, and once a day. If something is wrong
+with a page, the build fails and the site stays as it was.
 
 ## Look at it
 
@@ -37,6 +37,8 @@ Run it again after each change. The search only works in the real build, with `p
 | Images | For the pages, next to them or in folders |
 
 Then add the project to [projects.toml](projects.toml).
+[hemocyte/.github](https://github.com/hemocyte/.github/blob/main/docs/documentation.md) has the jobs that check
+the pages in the project's CI, and update the site after a release.
 
 ### site.toml
 
