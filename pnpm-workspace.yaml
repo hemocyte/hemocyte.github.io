@@ -3,3 +3,6 @@ allowBuilds:
 overrides:
   # @astrojs/mdx asks for this version, and Astro itself brings an older one.
   "@astrojs/markdown-satteri": ^0.5.1
+  # svgo 4.1.0 asks for versions with security problems. Remove these two once a newer one doesn't.
+  svgo>css-select: ^7.0.0
+  svgo>css-what: ^8.1.0
