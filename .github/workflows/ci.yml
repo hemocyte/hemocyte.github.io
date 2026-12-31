@@ -33,7 +33,8 @@ jobs:
         with:
           node-version-file: .node-version
           package-manager-cache: false
-      - run: corepack enable
+      # Node.js has no corepack since version 25. package.json names the version of pnpm.
+      - run: npm install --global "$(jq --raw-output .packageManager package.json)"
       - run: pnpm install --frozen-lockfile
       - run: pnpm test
       - run: pnpm run pull

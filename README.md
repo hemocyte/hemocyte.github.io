@@ -10,10 +10,9 @@ and the site stays as it was.
 
 ## Look at it
 
-You need Node.js 24 and Git.
+You need Node.js 26, [pnpm](https://pnpm.io/installation) and Git.
 
 ```sh
-corepack enable
 pnpm install
 pnpm run pull
 pnpm dev
