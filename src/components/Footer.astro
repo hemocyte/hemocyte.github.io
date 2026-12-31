@@ -1,0 +1,22 @@
+---
+import EditLink from "@astrojs/starlight/components/EditLink.astro";
+import Pagination from "@astrojs/starlight/components/Pagination.astro";
+import { projectOf } from "~/projects.ts";
+
+const project = projectOf(Astro.locals.starlightRoute.id);
+const repository = `https://github.com/hemocyte/${project?.id}`;
+---
+
+{
+  project && (
+    <footer>
+      <Pagination />
+      <div class="more print:hidden">
+        <EditLink />
+        <a href={repository}>{project.name} on GitHub</a>
+        <a href={`${repository}/releases`}>Releases</a>
+        <a href={`${repository}/issues`}>Report a problem</a>
+      </div>
+    </footer>
+  )
+}

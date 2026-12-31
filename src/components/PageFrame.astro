@@ -1,0 +1,38 @@
+---
+import MobileMenuToggle from "@astrojs/starlight/components/MobileMenuToggle.astro";
+
+const { hasSidebar } = Astro.locals.starlightRoute;
+---
+
+<div class="page">
+  <header class="site-header"><slot name="header" /></header>
+  {
+    hasSidebar && (
+      <nav class="sidebar print:hidden" aria-label={Astro.locals.t("sidebarNav.accessibleLabel")}>
+        <MobileMenuToggle />
+        <script>
+          // On phones the sidebar is a popover, which opens and closes without this script. The script keeps
+          // the focus inside while it's open, and makes it a plain element on wider screens.
+          class SidebarPane extends HTMLElement {
+            connectedCallback() {
+              const wide = matchMedia("(min-width: 50em)");
+              const update = () => {
+                this.popover = wide.matches ? null : "auto";
+              };
+              update();
+              wide.addEventListener("change", update);
+              this.addEventListener("toggle", ({ newState }) => {
+                for (const rest of document.querySelectorAll(".main-frame, .sl-skip-link")) rest.toggleAttribute("inert", newState === "open");
+              });
+            }
+          }
+          customElements.define("sl-sidebar-pane", SidebarPane);
+        </script>
+        <sl-sidebar-pane popover="" id="starlight__sidebar" class="sidebar-pane">
+          <div class="sidebar-content"><slot name="sidebar" /></div>
+        </sl-sidebar-pane>
+      </nav>
+    )
+  }
+  <div class="main-frame"><slot /></div>
+</div>

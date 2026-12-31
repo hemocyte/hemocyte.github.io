@@ -1,0 +1,5 @@
+allowBuilds:
+  esbuild: true
+overrides:
+  # @astrojs/mdx asks for this version, and Astro itself brings an older one.
+  "@astrojs/markdown-satteri": ^0.5.1

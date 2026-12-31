@@ -1,0 +1,11 @@
+---
+import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
+---
+
+<StarlightPage frontmatter={{ title: "Page not found", description: "There's no page at this address.", template: "splash", pagefind: false, tableOfContents: false }}>
+  <div class="field lost not-content">
+    <h1 id="_top">There's no page here.</h1>
+    <p>Search for it, or go to <a href="/">the front page</a>.</p>
+    <img src="/mark.svg" alt="" width="620" height="620" />
+  </div>
+</StarlightPage>

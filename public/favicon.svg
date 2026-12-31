@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <title>Hemocyte</title>
+  <rect width="1024" height="1024" rx="150" fill="#c8102e"/>
+  <path fill="#fff3ec" d="M212 292A110 110 0 0 1 432 292V372A80 80 0 0 0 592 372V292A110 110 0 0 1 812 292V732A110 110 0 0 1 592 732V652A80 80 0 0 0 432 652V732A110 110 0 0 1 212 732Z"/>
+  <circle cx="322" cy="302" r="74" fill="#c8102e"/><circle cx="702" cy="722" r="74" fill="#c8102e"/>
+</svg>

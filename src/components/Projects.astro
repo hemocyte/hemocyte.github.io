@@ -1,0 +1,14 @@
+---
+import ThemeSelect from "@astrojs/starlight/components/ThemeSelect.astro";
+import { projectOf, projects } from "~/projects.ts";
+
+const current = projectOf(Astro.locals.starlightRoute.id);
+---
+
+<div class="projects print:hidden">
+  <nav aria-label="Projects">
+    <a href="/">Hemocyte</a>
+    {projects.map(({ id, name }) => <a href={`/${id}/`} aria-current={id === current?.id ? "true" : undefined}>{name}</a>)}
+  </nav>
+  <ThemeSelect />
+</div>

@@ -1,0 +1,26 @@
+---
+import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
+import { colorsOf, projects } from "~/projects.ts";
+---
+
+<StarlightPage frontmatter={{ title: "Hemocyte", description: "Fast, small programs, all written in Blood.", template: "splash", pagefind: false, tableOfContents: false }}>
+  <div class="field front not-content">
+    <h1 id="_top">Fast, small programs.</h1>
+    <p>All written in <a href="https://blood-lang.org">Blood</a>. Pick one to read how it works.</p>
+    <img src="/mark.svg" alt="" width="620" height="620" />
+  </div>
+  <ul class="tiles not-content">
+    {
+      projects.map((project) => (
+        <li style={colorsOf(project)}>
+          <h2>
+            <a href={`/${project.id}/`}>{project.name}</a>
+          </h2>
+          <p>{project.description}</p>
+          {project.version && <small>{project.version}</small>}
+          <img src={`/${project.id}/mark.svg`} alt="" width="270" height="270" />
+        </li>
+      ))
+    }
+  </ul>
+</StarlightPage>

@@ -1,0 +1,32 @@
+---
+import Projects from "./Projects.astro";
+
+const { hasSidebar, toc } = Astro.locals.starlightRoute;
+---
+
+<div class="columns">
+  <div class="main-pane">
+    {hasSidebar && <Projects />}
+    <slot />
+  </div>
+  {
+    toc && (
+      <aside class="right-sidebar-container print:hidden">
+        <div class="right-sidebar">
+          <slot name="right-sidebar" />
+        </div>
+      </aside>
+    )
+  }
+</div>
+
+<script>
+  // A table that's wider than the page scrolls sideways. Without a tab stop, only a pointer can scroll it.
+  const sizes = new ResizeObserver((entries) => {
+    for (const { target } of entries) {
+      if (target.scrollWidth > target.clientWidth) target.setAttribute("tabindex", "0");
+      else target.removeAttribute("tabindex");
+    }
+  });
+  for (const table of document.querySelectorAll(".sl-markdown-content table")) sizes.observe(table);
+</script>

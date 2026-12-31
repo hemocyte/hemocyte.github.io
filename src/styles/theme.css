@@ -1,0 +1,651 @@
+/*
+ * The look of the site. A project brings two colors, --dark and --bright, and everything else follows
+ * from them. src/route.ts sets them for its pages, and the front page sets them for each tile.
+ */
+:where(:root) {
+  --dark: #8f0a20;
+  --bright: #ffb3a7;
+}
+:root {
+  --cream: #fff3ec;
+  --ink: #10201a;
+  --red: #c8102e;
+  --headings: "Gabarito Variable", var(--__sl-font);
+
+  /* On the dark color, in both modes */
+  --on-dark-quiet: color-mix(in oklab, var(--cream) 74%, var(--dark));
+  --code-value: color-mix(in oklab, var(--bright) 62%, var(--cream));
+  --code-comment: color-mix(in oklab, var(--cream) 74%, var(--dark));
+
+  --sl-font: "Figtree Variable";
+  --sl-font-mono: "JetBrains Mono Variable";
+  --sl-text-body: 1.0625rem;
+  --sl-line-height: 1.6;
+  --sl-content-width: 46rem;
+  --sl-content-gap-y: 1.125rem;
+  --sl-sidebar-width: 18.125rem;
+  --sl-text-h1: clamp(2.5rem, 1.9rem + 2.6vw, 3.375rem);
+  --sl-text-h2: 1.6875rem;
+  --sl-text-h3: 1.3125rem;
+
+  --sl-color-bg-nav: var(--dark);
+  --sl-color-bg-sidebar: var(--dark);
+  --sl-color-hairline-shade: transparent;
+  --sl-shadow-md: none;
+}
+
+:root[data-theme="light"],
+[data-theme="light"] ::backdrop {
+  --page: #fffdfb;
+  --text: var(--ink);
+  --quiet: color-mix(in oklab, var(--ink) 74%, var(--page));
+  --heading: var(--dark);
+  --tint: color-mix(in oklab, var(--bright) 22%, var(--page));
+  --line: color-mix(in oklab, var(--dark) 18%, var(--page));
+  --inline-code: color-mix(in oklab, var(--dark) 9%, transparent);
+  --code: var(--dark);
+  --bar: color-mix(in oklab, var(--dark) 34%, var(--page));
+  --bar-main: var(--dark);
+}
+
+:root[data-theme="dark"],
+[data-theme="dark"] ::backdrop {
+  --page: color-mix(in oklab, var(--dark) 34%, #080b0a);
+  --text: color-mix(in oklab, var(--cream) 90%, var(--page));
+  --quiet: color-mix(in oklab, var(--cream) 70%, var(--page));
+  --heading: var(--cream);
+  --tint: color-mix(in oklab, var(--bright) 13%, var(--page));
+  --line: color-mix(in oklab, var(--cream) 16%, var(--page));
+  --inline-code: color-mix(in oklab, var(--cream) 12%, transparent);
+  --code: color-mix(in oklab, var(--dark) 72%, #0d1211);
+  --bar: color-mix(in oklab, var(--cream) 38%, var(--page));
+  --bar-main: var(--bright);
+}
+
+:root[data-theme] {
+  --sl-color-white: var(--text);
+  --sl-color-gray-1: var(--text);
+  --sl-color-gray-2: var(--text);
+  --sl-color-gray-3: var(--quiet);
+  --sl-color-gray-4: var(--quiet);
+  --sl-color-gray-5: var(--line);
+  --sl-color-gray-6: var(--tint);
+  --sl-color-black: var(--page);
+  --sl-color-text: var(--text);
+  --sl-color-text-accent: var(--heading);
+  --sl-color-text-invert: var(--page);
+  --sl-color-accent: var(--heading);
+  --sl-color-accent-high: var(--heading);
+  --sl-color-accent-low: var(--tint);
+  --sl-color-hairline: var(--line);
+  --sl-color-hairline-light: var(--line);
+  --sl-color-bg-inline-code: var(--inline-code);
+  --sl-color-blue: var(--bright);
+  --sl-color-blue-low: var(--tint);
+  --sl-color-blue-high: var(--heading);
+  --sl-color-purple: var(--bright);
+  --sl-color-purple-low: var(--tint);
+  --sl-color-purple-high: var(--heading);
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 3px solid var(--sl-color-text-accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+.site-header :focus-visible,
+.sidebar :focus-visible,
+.field :focus-visible,
+.tiles :focus-visible {
+  outline-color: var(--cream);
+}
+
+/* ---- The name, the version and the search. On top on phones, above the sidebar on wider screens. */
+.site-header {
+  position: fixed;
+  z-index: var(--sl-z-index-navbar);
+  inset: 0 0 auto 0;
+  height: var(--sl-nav-height);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0 calc(var(--sl-menu-button-size) + 1.75rem) 0 1.125rem;
+  background: var(--dark);
+  color: var(--cream);
+}
+.site-header .name {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin-inline-end: auto;
+}
+.site-header .name a {
+  color: inherit;
+  font: 700 1.5rem / 1.2 var(--headings);
+  text-decoration: none;
+}
+.site-header .name .version {
+  font: 500 0.8125rem / 1.2 var(--__sl-font-mono);
+  color: var(--on-dark-quiet);
+}
+.site-header .name a:hover {
+  text-decoration: underline;
+}
+.site-header button[data-open-modal] {
+  border-radius: 0.75rem;
+  color: var(--cream);
+}
+.sl-menu-button:is(button) {
+  background: var(--cream);
+  color: var(--dark);
+  box-shadow: none;
+}
+
+/* ---- The sidebar */
+.sidebar-pane {
+  position: fixed;
+  z-index: var(--sl-z-index-menu);
+  inset: var(--sl-nav-height) 0 0 0;
+  width: 100%;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow-y: auto;
+  background: var(--dark);
+  color: var(--cream);
+  scrollbar-width: thin;
+  scrollbar-color: var(--on-dark-quiet) transparent;
+}
+.sidebar-content {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  padding: 0.75rem 1.125rem 0;
+}
+.sidebar-content ul {
+  --sl-sidebar-item-padding-inline: 0.75rem;
+}
+.sidebar-content .top-level > li + li {
+  margin-top: 1rem;
+}
+.sidebar-content .mobile-preferences {
+  display: none;
+}
+/* The arrow of an open group is only there when it's useful. */
+.sidebar-content [open] > summary:not(:hover, :focus-visible) .caret {
+  opacity: 0;
+}
+.sidebar-content .group-label .large {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--on-dark-quiet);
+}
+.sidebar-content ul ul li {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.sidebar-content a {
+  padding-block: 0.3rem;
+  border-radius: 0.625rem;
+  font-size: 1rem;
+  color: var(--cream);
+}
+.sidebar-content a:hover {
+  background: color-mix(in oklab, var(--cream) 12%, transparent);
+  color: var(--cream);
+}
+.sidebar-content a[aria-current="page"],
+.sidebar-content a[aria-current="page"]:is(:hover, :focus) {
+  background: var(--bright);
+  color: var(--ink);
+}
+.sidebar-content .mark {
+  flex: 1 0 11.5rem;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  margin-inline: -1.125rem;
+  overflow: hidden;
+}
+.sidebar-content .mark img {
+  flex: none;
+  width: 15.625rem;
+  height: auto;
+  max-width: none;
+  margin: 0 -2.125rem -3.375rem 0;
+}
+
+/* ---- The content, and the links to the other projects above it */
+.main-frame {
+  padding-top: calc(var(--sl-nav-height) + var(--sl-mobile-toc-height));
+}
+.projects {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 0.75rem var(--sl-content-pad-x) 0;
+  font-size: 0.9375rem;
+}
+.projects nav {
+  display: flex;
+  gap: 1.375rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.projects nav a {
+  padding-block: 0.375rem;
+  border-bottom: 3px solid transparent;
+  color: var(--quiet);
+  white-space: nowrap;
+  text-decoration: none;
+}
+.projects nav a:hover {
+  color: var(--text);
+  border-color: var(--line);
+}
+.projects nav a[aria-current] {
+  color: var(--heading);
+  font-weight: 600;
+  border-color: var(--bright);
+}
+.projects nav :focus-visible {
+  outline-offset: -3px;
+}
+.content-panel + .content-panel {
+  border: 0;
+  padding-top: 0;
+}
+.content-panel {
+  padding-inline: var(--sl-content-pad-x);
+}
+.content-panel .sl-container {
+  max-width: none;
+}
+.content-panel h1 {
+  font: 700 var(--sl-text-h1) / 1.02 var(--headings);
+  letter-spacing: -0.01em;
+  color: var(--heading);
+}
+.sl-markdown-content :is(h2, h3, h4):not(:where(.not-content *)) {
+  font-family: var(--headings);
+  font-weight: 700;
+  letter-spacing: -0.005em;
+  color: var(--heading);
+}
+.sl-markdown-content > p:first-child {
+  font-size: 1.1875rem;
+  line-height: 1.5;
+}
+.sl-markdown-content a:not(:where(.not-content *)) {
+  color: var(--heading);
+  text-decoration-line: underline;
+  text-decoration-color: var(--bright);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+.sl-markdown-content a:not(:where(.not-content *)):hover {
+  text-decoration-color: currentColor;
+}
+.sl-markdown-content code:not(:where(.not-content *)) {
+  padding: 0.125rem 0.375rem;
+  border-radius: 0.375rem;
+  font-size: 0.875em;
+}
+@media (min-width: 50rem) {
+  .sl-markdown-content :is(th, td) code {
+    white-space: nowrap;
+  }
+}
+@media (max-width: 49.99rem) {
+  .sl-markdown-content :is(th, td) code {
+    display: inline-block;
+  }
+  .sl-markdown-content table:not(:has([style*="text-align: right"])) :is(th, td):first-child:has(code) {
+    min-width: 10rem;
+  }
+  .sl-markdown-content :is(th, td):not(:first-child) code {
+    white-space: nowrap;
+  }
+}
+.sl-markdown-content thead th {
+  border-bottom: 2px solid var(--line);
+  color: var(--heading);
+}
+.sl-markdown-content :is(td, th):not(:where(.not-content *)) {
+  padding-block: 0.5625rem;
+  vertical-align: top;
+}
+.sl-markdown-content :is(td, th)[style*="text-align: right"] {
+  white-space: nowrap;
+}
+.starlight-aside {
+  border: 0;
+  border-radius: 1rem;
+  padding: 0.875rem 1.125rem;
+}
+.starlight-aside__title {
+  font-family: var(--headings);
+}
+.expressive-code [style*="--0:#ffb78f" i] {
+  color: var(--code-value);
+}
+.expressive-code [style*="--0:#a5c8c6" i] {
+  color: var(--code-comment);
+}
+.expressive-code pre {
+  scrollbar-width: thin;
+}
+.expressive-code .has-title .header {
+  padding: 0.625rem 0.375rem 0;
+}
+.expressive-code .has-title pre > code {
+  padding-top: 0.375rem;
+}
+starlight-tabs [role="tab"] {
+  font-weight: 600;
+}
+starlight-tabs [role="tab"][aria-selected="true"] {
+  border-color: var(--bright);
+}
+
+site-search dialog {
+  border-radius: 1.125rem;
+}
+@media (max-width: 49.99rem) {
+  site-search dialog {
+    border-radius: 0;
+  }
+}
+
+/* ---- Below the content */
+footer {
+  margin-top: 3.5rem;
+}
+footer .pagination-links a {
+  border: 0;
+  border-radius: 1rem;
+  padding: 0.875rem 1.125rem;
+  background: var(--tint);
+  color: var(--quiet);
+}
+footer .pagination-links a:hover .link-title {
+  text-decoration: underline;
+}
+footer .pagination-links .link-title {
+  font: 700 1.3125rem / 1.2 var(--headings);
+  color: var(--heading);
+}
+footer .more {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin-top: 1.75rem;
+  font-size: 0.9375rem;
+}
+footer .more a {
+  color: var(--quiet);
+  text-decoration: none;
+}
+footer .more a:hover {
+  color: var(--text);
+  text-decoration: underline;
+}
+
+/* ---- The table of contents */
+.right-sidebar-container nav a {
+  color: var(--quiet);
+}
+.right-sidebar-container nav a[aria-current="true"] {
+  color: var(--heading);
+  font-weight: 600;
+}
+.right-sidebar h2 {
+  font-family: var(--__sl-font);
+  font-size: 0.875rem;
+}
+mobile-starlight-toc nav {
+  background: var(--page);
+  border: 0;
+}
+mobile-starlight-toc summary {
+  padding-inline: var(--sl-content-pad-x);
+}
+
+@media (min-width: 50rem) {
+  html[data-has-sidebar] {
+    --sl-nav-height: 0rem;
+    --head: 7.75rem;
+    --sl-content-pad-x: clamp(1.5rem, 4vw, 3.75rem);
+  }
+  [data-has-sidebar] .site-header {
+    inset: 0 auto auto 0;
+    width: var(--sl-sidebar-width);
+    height: var(--head);
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+    gap: 0.875rem;
+    padding: 0.625rem 1.375rem 0;
+  }
+  [data-has-sidebar] .site-header .name {
+    justify-content: space-between;
+    margin: 0;
+  }
+  [data-has-sidebar] .site-header .name a:first-child {
+    font-size: 1.625rem;
+  }
+  .site-header button[data-open-modal] {
+    border: 0;
+    border-radius: 0.75rem;
+    background: color-mix(in oklab, var(--cream) 14%, transparent);
+    font-size: 0.9375rem;
+  }
+  .site-header button[data-open-modal]:hover {
+    background: color-mix(in oklab, var(--cream) 22%, transparent);
+    color: var(--cream);
+  }
+  .site-header button > kbd {
+    background: none;
+    color: inherit;
+  }
+  .sidebar-pane {
+    display: block;
+    inset: var(--head) auto 0 0;
+    width: var(--sl-sidebar-width);
+  }
+  [data-has-sidebar] .main-frame {
+    padding-inline-start: var(--sl-sidebar-width);
+  }
+  .projects {
+    padding-top: 1.5rem;
+  }
+}
+
+@media (min-width: 72rem) {
+  .main-frame {
+    padding-top: 0;
+  }
+  [data-has-toc] .columns {
+    display: grid;
+    grid-template-columns: minmax(0, calc(var(--sl-content-width) + 2 * var(--sl-content-pad-x))) 14.5rem;
+    justify-content: center;
+  }
+  .right-sidebar {
+    position: sticky;
+    top: 0;
+    max-height: 100vh;
+    overflow-y: auto;
+    padding-top: 6rem;
+    scrollbar-width: none;
+  }
+}
+@media (min-width: 72rem) {
+  html[data-has-sidebar]:not([data-has-toc]) .columns {
+    max-width: calc(var(--sl-content-width) + 2 * var(--sl-content-pad-x) + 14.5rem);
+    margin-inline: auto;
+  }
+}
+
+/* ---- The front page and the one for wrong addresses */
+html:not([data-has-sidebar]) {
+  --sl-main-pad: 0;
+}
+html:not([data-has-sidebar]) body {
+  background: var(--red);
+}
+html:not([data-has-sidebar]) .main-frame {
+  padding: 0;
+}
+html:not([data-has-sidebar]) .content-panel {
+  padding: 0;
+}
+html:not([data-has-sidebar]) .site-header {
+  position: absolute;
+  height: auto;
+  padding: 1.5rem clamp(1.25rem, 4vw, 3rem);
+  background: none;
+}
+html:not([data-has-sidebar]) .site-header button[data-open-modal] {
+  background: #0000002e;
+}
+.field,
+.tiles li {
+  position: relative;
+  overflow: hidden;
+  color: var(--cream);
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 8rem clamp(1.25rem, 4vw, 3rem) 4rem;
+  background: var(--red);
+}
+.front {
+  min-height: 28.75rem;
+}
+.lost {
+  min-height: 100vh;
+}
+.field h1 {
+  position: relative;
+  z-index: 1;
+  max-width: 47rem;
+  font: 700 clamp(3rem, 1.6rem + 6vw, 5.5rem) / 0.96 var(--headings);
+  letter-spacing: -0.01em;
+  color: inherit;
+}
+.field p {
+  position: relative;
+  z-index: 1;
+  max-width: 32rem;
+  margin-top: 1.5rem;
+  font-size: 1.3125rem;
+  line-height: 1.4;
+}
+.field a {
+  color: inherit;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+.field img {
+  position: absolute;
+  width: 38.75rem;
+  max-width: none;
+  right: -3.75rem;
+  top: -1.875rem;
+}
+.tiles {
+  display: flex;
+  flex-wrap: wrap;
+  /* The rest of the window below the red field. */
+  min-height: calc(100vh - 28.75rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tiles li {
+  flex: 1 1 22rem;
+  min-height: 22.5rem;
+  display: flex;
+  flex-direction: column;
+  padding: 1.875rem clamp(1.25rem, 4vw, 3rem);
+  background: var(--dark);
+}
+.tiles h2 {
+  font: 700 2.375rem / 1 var(--headings);
+  color: inherit;
+}
+.tiles h2 a {
+  color: inherit;
+  text-decoration: none;
+}
+/* The whole tile is the link. */
+.tiles h2 a::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+}
+.tiles li:hover h2 a {
+  text-decoration: underline;
+  text-decoration-color: var(--bright);
+}
+.tiles h2 a:focus-visible {
+  outline: 0;
+}
+.tiles h2 a:focus-visible::after {
+  outline: 3px solid var(--cream);
+  outline-offset: -6px;
+}
+.tiles p {
+  position: relative;
+  z-index: 1;
+  max-width: 15.5rem;
+  margin-top: 0.625rem;
+  font-size: 1.0625rem;
+  line-height: 1.4;
+}
+.tiles small {
+  position: relative;
+  z-index: 1;
+  margin-top: auto;
+  font: 500 0.875rem var(--__sl-font-mono);
+}
+.tiles img {
+  position: absolute;
+  width: 16.875rem;
+  max-width: none;
+  right: -1.625rem;
+  bottom: -2.75rem;
+  transition: transform 0.25s ease-out;
+}
+.tiles li:hover img {
+  transform: translate(-0.5rem, -0.5rem);
+}
+@media (max-width: 60rem) {
+  .field {
+    justify-content: flex-start;
+    padding-bottom: 18.5rem;
+  }
+  .field img {
+    width: 26rem;
+    right: -5rem;
+    top: auto;
+    bottom: -10.5rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tiles img {
+    transition: none;
+  }
+}

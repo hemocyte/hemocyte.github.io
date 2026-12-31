@@ -1,0 +1,6 @@
+# The projects on the site, in the order of the front page and the menu. Each one is a repository of
+# hemocyte with its pages in docs/site/. The site shows the newest release, and `main` as long as no
+# release has those pages. `ref = "v1.2.3"` keeps a project at that tag, for when its newest pages are
+# broken.
+
+[pagurus]

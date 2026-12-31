@@ -1,0 +1,13 @@
+---
+import Search from "@astrojs/starlight/components/Search.astro";
+import { projectOf } from "~/projects.ts";
+
+const { id, siteTitle, siteTitleHref } = Astro.locals.starlightRoute;
+const version = projectOf(id)?.version;
+---
+
+<div class="name">
+  <a href={siteTitleHref} aria-current={siteTitleHref === Astro.url.pathname ? "page" : undefined}>{siteTitle}</a>
+  {version && <a class="version" href={`https://github.com/hemocyte/${id.split("/")[0]}/releases/tag/${version}`}>{version}</a>}
+</div>
+<Search />

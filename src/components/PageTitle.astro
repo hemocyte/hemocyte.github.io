@@ -1,0 +1,12 @@
+---
+import { projectOf } from "~/projects.ts";
+
+const { entry, id } = Astro.locals.starlightRoute;
+const { title } = entry.data;
+const project = projectOf(id);
+// The search covers all projects, so its results name the one of each page.
+const found = project && title !== project.name ? `${title} | ${project.name}` : title;
+---
+
+{/* The front page has its own title. Starlight's table of contents links to this id. */}
+{project && <h1 id="_top" data-pagefind-meta={`title:${found}`}>{title}</h1>}
