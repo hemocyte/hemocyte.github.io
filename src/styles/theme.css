@@ -207,20 +207,23 @@ body {
   background: var(--bright);
   color: var(--ink);
 }
+/* The logo fills the room below the links. With little room it isn't there, so it's never cut off. */
 .sidebar-content .mark {
-  flex: 1 0 11.5rem;
+  flex: 1 0 1.125rem;
+  container-type: size;
   display: flex;
   align-items: flex-end;
   justify-content: flex-end;
   margin-inline: -1.125rem;
-  overflow: hidden;
 }
 .sidebar-content .mark img {
-  flex: none;
-  width: 15.625rem;
+  width: min(15.625rem, 100cqh);
   height: auto;
-  max-width: none;
-  margin: 0 -2.125rem -3.375rem 0;
+}
+@container (height < 6rem) {
+  .sidebar-content .mark img {
+    display: none;
+  }
 }
 
 /* ---- The content, and the links to the other projects above it */
@@ -302,6 +305,14 @@ body {
 @media (min-width: 50rem) {
   .sl-markdown-content :is(th, td) code {
     white-space: nowrap;
+  }
+  /* With three columns or more, a long value in the last one wraps, so the table fits. The width keeps short ones in one piece. */
+  .sl-markdown-content td:last-child:nth-child(n + 3):has(code) {
+    min-width: 8rem;
+  }
+  .sl-markdown-content td:last-child:nth-child(n + 3) code {
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
 }
 @media (max-width: 49.99rem) {
@@ -425,6 +436,11 @@ mobile-starlight-toc nav {
   background: var(--page);
   border: 0;
 }
+/* The open list covers the page, so it needs an edge. */
+mobile-starlight-toc .dropdown {
+  border-bottom: 1px solid var(--line);
+  box-shadow: 0 0.75rem 1rem -0.5rem #00000040;
+}
 mobile-starlight-toc summary {
   padding-inline: var(--sl-content-pad-x);
 }
@@ -488,6 +504,9 @@ mobile-starlight-toc summary {
     grid-template-columns: minmax(0, calc(var(--sl-content-width) + 2 * var(--sl-content-pad-x))) 14.5rem;
     justify-content: center;
   }
+  .right-sidebar .sl-container {
+    width: auto;
+  }
   .right-sidebar {
     position: sticky;
     top: 0;
@@ -548,7 +567,8 @@ html:not([data-has-sidebar]) .site-header button[data-open-modal] {
 .field h1 {
   position: relative;
   z-index: 1;
-  max-width: 47rem;
+  /* The room beside the logo. */
+  max-width: min(47rem, 100% - 22rem);
   font: 700 clamp(3rem, 1.6rem + 6vw, 5.5rem) / 0.96 var(--headings);
   letter-spacing: -0.01em;
   color: inherit;
@@ -568,10 +588,11 @@ html:not([data-has-sidebar]) .site-header button[data-open-modal] {
 }
 .field img {
   position: absolute;
-  width: 38.75rem;
+  width: 33rem;
+  height: auto;
   max-width: none;
   right: -3.75rem;
-  top: -1.875rem;
+  top: -1.25rem;
 }
 .tiles {
   display: flex;
@@ -632,10 +653,10 @@ html:not([data-has-sidebar]) .site-header button[data-open-modal] {
 }
 .tiles img {
   position: absolute;
-  width: 16.875rem;
-  max-width: none;
-  right: -1.625rem;
-  bottom: -2.75rem;
+  width: 14rem;
+  height: auto;
+  right: 0;
+  bottom: 0;
   transition: transform 0.25s ease-out;
 }
 .tiles li:hover img {
@@ -644,13 +665,16 @@ html:not([data-has-sidebar]) .site-header button[data-open-modal] {
 @media (max-width: 60rem) {
   .field {
     justify-content: flex-start;
-    padding-bottom: 18.5rem;
+    padding-bottom: 20rem;
+  }
+  .field h1 {
+    max-width: none;
   }
   .field img {
     width: 26rem;
-    right: -5rem;
+    right: -4.125rem;
     top: auto;
-    bottom: -10.5rem;
+    bottom: -3.375rem;
   }
 }
 @media (prefers-reduced-motion: reduce) {
