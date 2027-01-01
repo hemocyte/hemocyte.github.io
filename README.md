@@ -5,8 +5,9 @@
 `docs/site/`. This repository has the look, and puts them together.
 
 The site shows the pages of the newest release of each project, and those on `main` as long as no release has
-any. It's built again after each release of a project and each change here, and once a day. If something is wrong
-with a page, the build fails and the site stays as it was.
+any. Only the page `speed` is always from `main`. It names the version that was measured, so new numbers don't
+have to wait for a release. The site is built again after each release of a project and each change here, and
+once a day. If something is wrong with a page, the build fails and the site stays as it was.
 
 ## Look at it
 
@@ -96,6 +97,8 @@ Set the project to an older tag in [projects.toml](projects.toml) until it's fix
 [pagurus]
 ref = "v0.1.3"
 ```
+
+Then all its pages are from that tag, also `speed`.
 
 ## Where things are
 
