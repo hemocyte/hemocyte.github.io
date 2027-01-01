@@ -1,7 +1,7 @@
 /**
  * Gets the pages of all projects, checks them, and puts them where the site builds from.
  *
- *     pnpm run pull                               the released pages of every project
+ *     pnpm run pull                               the released pages of every project, and the speed page on `main`
  *     pnpm run pull --local pagurus=../pagurus    those in a folder for one project
  */
 import { execFileSync } from "node:child_process";
@@ -25,6 +25,8 @@ const ROOT = resolve(import.meta.dirname, "..");
 const DOCS = join(ROOT, "src/content/docs");
 const DATA = join(ROOT, ".projects");
 const FOLDER = "docs/site";
+/** It names the version that was measured, so it's right without a release. All others describe the newest release. */
+const FROM_MAIN = ["speed.md", "speed.mdx"];
 
 const git = (folder: string, ...args: string[]) => execFileSync("git", ["-C", folder, ...args], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim();
 
@@ -62,6 +64,12 @@ async function find(id: string, pin: string | undefined, local: string | undefin
   const release = await newestRelease(id);
   for (const ref of pin ? [pin] : [release, "main"]) {
     const folder = ref && download(id, ref, into);
+    if (folder && !pin && ref === release) {
+      const main = download(id, "main", into);
+      for (const file of FROM_MAIN) {
+        if (main && existsSync(join(folder, file)) && existsSync(join(main, file))) cpSync(join(main, file), join(folder, file));
+      }
+    }
     // The pages on `main` also name the newest release.
     if (folder) return { folder, version: pin ?? release, from: ref };
   }
