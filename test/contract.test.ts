@@ -34,6 +34,7 @@ function problems(changes: Record<string, string | null>, prepare = (_folder: st
 }
 
 test("the good files have no problems", () => assert.deepEqual(problems({}), []));
+test("an install script is fine", () => assert.deepEqual(problems({ "install.sh": "#!/bin/sh\necho hi\n" }), []));
 
 const cases: [string, Record<string, string | null>, RegExp][] = [
   ["no site.toml", { "site.toml": null }, /site\.toml is missing/],
@@ -57,6 +58,8 @@ const cases: [string, Record<string, string | null>, RegExp][] = [
   ["an unknown component", { "install.mdx": page("<Video />\n") }, /uses <Video>/],
   ["a name with a capital", { "Use.md": page() }, /small letters/],
   ["another kind of file", { "notes.txt": "" }, /neither a page nor an image/],
+  ["another script", { "sub/install.sh": "#!/bin/sh\n" }, /neither a page nor an image/],
+  ["a script for bash", { "install.sh": "#!/usr/bin/env bash\n" }, /install\.sh needs #!\/bin\/sh/],
 ];
 for (const [name, changes, expected] of cases) {
   test(name, () => {

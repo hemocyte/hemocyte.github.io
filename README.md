@@ -35,6 +35,7 @@ Run it again after each change. The search only works in the real build, with `p
 | `index.md` | The first page, at `/pagurus/` |
 | Other `.md` and `.mdx` files | One page each. `install.md` is at `/pagurus/install/` |
 | Images | For the pages, next to them or in folders |
+| `install.sh` | If there is one, `curl -fsSL https://hemocyte.github.io/pagurus/install.sh \| sh` gets it. It starts with `#!/bin/sh` |
 
 Then add the project to [projects.toml](projects.toml).
 [hemocyte/.github](https://github.com/hemocyte/.github/blob/main/docs/documentation.md) has the jobs that check
