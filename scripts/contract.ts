@@ -165,6 +165,11 @@ export function read(folder: string): { site: Site; pages: Page[]; problems: str
     pages.push({ slug, file, title, frontmatter, body });
   }
 
+  // install.sh, which the site serves as it is. People pipe it into `sh`, which isn't always bash.
+  if (files.includes("install.sh") && !readFileSync(join(folder, "install.sh"), "utf8").startsWith("#!/bin/sh\n")) {
+    problems.push("install.sh needs #!/bin/sh as its first line");
+  }
+
   // Both ways between the sidebar and the pages
   if (!pages.some((page) => page.slug === "index")) problems.push("index.md is missing. It's the first page of the project");
   const listed = site.sidebar.flatMap((group) => group.pages);
@@ -177,7 +182,7 @@ export function read(folder: string): { site: Site; pages: Page[]; problems: str
     if (page.slug !== "index" && !listed.includes(page.slug)) problems.push(`${page.file} isn't in the sidebar in site.toml`);
   }
   for (const file of files) {
-    if (!/\.(mdx?|png|jpe?g|webp|avif|gif|svg)$/.test(file) && file !== "site.toml") problems.push(`${file} is neither a page nor an image`);
+    if (!/\.(mdx?|png|jpe?g|webp|avif|gif|svg)$/.test(file) && !["site.toml", "install.sh"].includes(file)) problems.push(`${file} is neither a page nor an image`);
   }
   return { site, pages, problems };
 }
